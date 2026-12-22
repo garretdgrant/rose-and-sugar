@@ -50,7 +50,7 @@ export const staticSitemapEntries: StaticSitemapEntry[] = [
     "sourceFile": "src/app/cookies/order-custom-sugar-cookies/page.tsx",
     "priority": "0.7",
     "changefreq": "monthly",
-    "lastmod": "2026-04-24"
+    "lastmod": "2026-10-23"
   },
   {
     "path": "/cookies/thank-you",
@@ -64,7 +64,7 @@ export const staticSitemapEntries: StaticSitemapEntry[] = [
     "sourceFile": "src/app/sugar-cookie-recipe/page.tsx",
     "priority": "0.7",
     "changefreq": "monthly",
-    "lastmod": "2026-04-24"
+    "lastmod": "2026-10-23"
   },
   {
     "path": "/classes",
@@ -161,5 +161,5 @@ export const staticSitemapEntries: StaticSitemapEntry[] = [
 
 export const dynamicTemplateLastmod: Record<"cookiesProduct" | "classProduct", string | null> = {
   "cookiesProduct": "2026-04-24",
-  "classProduct": "2026-02-22"
+  "classProduct": "2026-10-23"
 } as const;

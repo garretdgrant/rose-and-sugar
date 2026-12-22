@@ -64,10 +64,8 @@ const request = (body) =>
   });
 
 test("paused custom orders reject direct submissions before accessing email or sync services", async () => {
-  const status = {};
-  vm.runInNewContext(compile("../src/lib/custom-order-status.ts"), {
-    exports: status,
-  });
+  // Force the paused state so this guard is tested whatever the live flag is.
+  const status = { CUSTOM_ORDERS_ENABLED: false };
   const exports = {};
   vm.runInNewContext(compile("../src/app/api/contact/custom-order/route.ts"), {
     exports,

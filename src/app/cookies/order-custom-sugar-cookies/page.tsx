@@ -28,12 +28,14 @@ import {
 import CustomOrderClient from "./CustomOrderClient";
 import CustomOrderAvailability from "./CustomOrderAvailability";
 import { customOrderFaqs } from "./content";
+import { CUSTOM_ORDERS_ENABLED } from "@/lib/custom-order-status";
 
 const PAGE_PATH = "/cookies/order-custom-sugar-cookies";
 const PAGE_TITLE =
   "Order Custom Sugar Cookies in Folsom & Sacramento | Rose & Sugar";
-const PAGE_DESCRIPTION =
-  "Custom decorated sugar cookies starting at $70/dozen in Folsom, CA. Order requests are paused. Sign up to hear when custom orders are available.";
+const PAGE_DESCRIPTION = CUSTOM_ORDERS_ENABLED
+  ? "Order custom decorated sugar cookies starting at $70/dozen. Handcrafted in Folsom, CA for birthdays, showers, weddings & events. Request your free quote today!"
+  : "Custom decorated sugar cookies starting at $70/dozen in Folsom, CA. Order requests are paused. Sign up to hear when custom orders are available.";
 
 const featureHighlights = [
   {
@@ -423,17 +425,18 @@ const CustomOrderPage = () => {
                 </span>
               </h1>
 
-              <p className="mx-auto mb-6 max-w-2xl rounded-2xl border border-bakery-pink-light bg-white/90 px-5 py-4 font-poppins text-sm text-gray-800">
-                November 2026 custom orders are full. We aren&apos;t taking any
-                additional November orders.{" "}
-                <a
-                  href="#custom-order-availability"
-                  className="font-semibold underline underline-offset-4"
-                >
-                  Ask to be notified about availability
-                </a>
-                .
-              </p>
+              {!CUSTOM_ORDERS_ENABLED && (
+                <p className="mx-auto mb-6 max-w-2xl rounded-2xl border border-bakery-pink-light bg-white/90 px-5 py-4 font-poppins text-sm text-gray-800">
+                  Custom order requests are currently paused.{" "}
+                  <a
+                    href="#custom-order-availability"
+                    className="font-semibold underline underline-offset-4"
+                  >
+                    Ask to be notified about availability
+                  </a>
+                  .
+                </p>
+              )}
 
               <p
                 className="mx-auto mb-8 max-w-2xl font-poppins text-lg leading-relaxed text-gray-600 opacity-0 animate-fade-in-up md:text-xl"
@@ -500,21 +503,33 @@ const CustomOrderPage = () => {
             <div className="mx-auto max-w-4xl">
               <div className="mb-10 text-center">
                 <h2 className="font-bebas text-4xl tracking-tight text-gray-800 opacity-0 animate-fade-in-up md:text-5xl">
-                  <span className="bg-gradient-to-r from-bakery-pink-dark to-bakery-pink bg-clip-text text-transparent">
-                    Custom Order
-                  </span>{" "}
-                  Availability
+                  {CUSTOM_ORDERS_ENABLED ? (
+                    <>
+                      Request a{" "}
+                      <span className="bg-gradient-to-r from-bakery-pink-dark to-bakery-pink bg-clip-text text-transparent">
+                        Custom Order
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="bg-gradient-to-r from-bakery-pink-dark to-bakery-pink bg-clip-text text-transparent">
+                        Custom Order
+                      </span>{" "}
+                      Availability
+                    </>
+                  )}
                 </h2>
                 <p
                   className="mt-3 font-poppins text-gray-600 opacity-0 animate-fade-in-up"
                   style={{ animationDelay: "100ms" }}
                 >
-                  Order requests are currently paused. Sign up below to hear
-                  when custom orders are available.
+                  {CUSTOM_ORDERS_ENABLED
+                    ? "Tell us about your event and we'll follow up within 48 hours."
+                    : "Order requests are currently paused. Sign up below to hear when custom orders are available."}
                 </p>
               </div>
 
-              <CustomOrderAvailability />
+              {!CUSTOM_ORDERS_ENABLED && <CustomOrderAvailability />}
               <CustomOrderClient />
 
               <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -573,7 +588,7 @@ const CustomOrderPage = () => {
                     to playful birthday party cookies in bold colors, we treat
                     every order as a collaboration. You&apos;ll receive a
                     personalized quote within 48 hours of submitting your
-                    request once custom orders reopen.
+                    request.
                   </p>
                   <p className="font-poppins text-base leading-relaxed text-gray-700">
                     Rose & Sugar proudly serves Folsom, Sacramento, El Dorado
@@ -668,8 +683,10 @@ const CustomOrderPage = () => {
                 </h3>
                 <p className="mt-4 font-poppins text-base leading-relaxed text-gray-700">
                   Whatever the milestone, we&apos;ll design a cookie set to
-                  match. Custom order requests are currently paused. Leave your
-                  email above to hear when orders are available again.
+                  match.{" "}
+                  {CUSTOM_ORDERS_ENABLED
+                    ? "Just share your vision in our order form above and we'll take care of the rest."
+                    : "Custom order requests are currently paused. Leave your email above to hear when orders are available again."}
                 </p>
               </div>
             </div>
